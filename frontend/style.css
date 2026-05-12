@@ -1,0 +1,196 @@
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --bg: #0b0e11;
+  --card: #1a1d24;
+  --border: #2c2f36;
+  --accent: #f0b90b;
+  --accent-hover: #d4a30a;
+  --text: #eaecef;
+  --muted: #848e9c;
+  --success: #0ecb81;
+  --danger: #f6465d;
+  --radius: 12px;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 2rem 1rem;
+}
+
+h1 {
+  font-size: 1.75rem;
+  margin-bottom: 0.25rem;
+}
+
+.subtitle {
+  color: var(--muted);
+  margin-bottom: 2rem;
+}
+
+/* ── Status Bar ────────────────────────────── */
+#status-bar {
+  width: 100%;
+  max-width: 520px;
+  padding: 0.75rem 1rem;
+  border-radius: var(--radius);
+  margin-bottom: 1.5rem;
+  text-align: center;
+  font-size: 0.9rem;
+  display: none;
+}
+#status-bar.info    { display: block; background: #1e3a5f; border: 1px solid #2d5a8e; }
+#status-bar.success { display: block; background: #0d3326; border: 1px solid var(--success); color: var(--success); }
+#status-bar.error   { display: block; background: #3a1520; border: 1px solid var(--danger); color: var(--danger); }
+
+/* ── Cards ─────────────────────────────────── */
+.card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 1.5rem;
+  width: 100%;
+  max-width: 520px;
+  margin-bottom: 1.25rem;
+}
+
+.card h2 {
+  font-size: 1.1rem;
+  margin-bottom: 1rem;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.card h2 .badge {
+  font-size: 0.7rem;
+  padding: 2px 8px;
+  border-radius: 20px;
+  background: var(--accent);
+  color: #000;
+  font-weight: 700;
+}
+
+/* ── Inputs ────────────────────────────────── */
+.input-group {
+  display: flex;
+  gap: 0.5rem;
+  margin-bottom: 0.75rem;
+}
+
+.input-group input {
+  flex: 1;
+  padding: 0.7rem 1rem;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  background: var(--bg);
+  color: var(--text);
+  font-size: 1rem;
+  outline: none;
+}
+
+.input-group input:focus {
+  border-color: var(--accent);
+}
+
+.input-group .suffix {
+  display: flex;
+  align-items: center;
+  padding: 0 0.75rem;
+  background: var(--border);
+  border-radius: 8px;
+  font-weight: 600;
+  font-size: 0.85rem;
+  white-space: nowrap;
+}
+
+/* ── Buttons ───────────────────────────────── */
+.btn {
+  width: 100%;
+  padding: 0.8rem;
+  border: none;
+  border-radius: 8px;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s, opacity 0.2s;
+}
+
+.btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.btn-accent {
+  background: var(--accent);
+  color: #000;
+}
+.btn-accent:hover:not(:disabled) {
+  background: var(--accent-hover);
+}
+
+.btn-connect {
+  background: var(--accent);
+  color: #000;
+  max-width: 520px;
+  margin-bottom: 1.25rem;
+}
+.btn-connect:hover:not(:disabled) {
+  background: var(--accent-hover);
+}
+
+/* ── Info Rows ─────────────────────────────── */
+.info-row {
+  display: flex;
+  justify-content: space-between;
+  padding: 0.4rem 0;
+  font-size: 0.9rem;
+}
+.info-row .label { color: var(--muted); }
+.info-row .value { font-weight: 600; }
+
+.divider {
+  border: none;
+  border-top: 1px solid var(--border);
+  margin: 0.75rem 0;
+}
+
+/* ── Estimate ──────────────────────────────── */
+.estimate {
+  color: var(--muted);
+  font-size: 0.85rem;
+  margin-bottom: 0.75rem;
+}
+
+/* ── Cooldown Badge ────────────────────────── */
+.cooldown-badge {
+  text-align: center;
+  padding: 0.5rem;
+  border-radius: 8px;
+  font-size: 0.85rem;
+  margin-bottom: 0.75rem;
+}
+.cooldown-badge.ready   { background: #0d3326; color: var(--success); }
+.cooldown-badge.waiting  { background: #3a2e0d; color: var(--accent); }
+
+/* ── Footer ────────────────────────────────── */
+.footer {
+  margin-top: 2rem;
+  color: var(--muted);
+  font-size: 0.8rem;
+  text-align: center;
+}
+.footer a { color: var(--accent); text-decoration: none; }
+.footer a:hover { text-decoration: underline; }
+
+/* ── Responsive ────────────────────────────── */
+@media (max-width: 560px) {
+  body { padding: 1rem 0.5rem; }
+  .card { padding: 1rem; }
+}

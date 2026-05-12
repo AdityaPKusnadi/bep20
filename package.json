@@ -1,0 +1,18 @@
+{
+  "name": "bep20-token-distributor",
+  "version": "1.0.0",
+  "description": "Secure BEP-20 token distributor on BSC – buy with BNB or claim with fee",
+  "scripts": {
+    "compile": "npx hardhat compile",
+    "deploy:testnet": "npx hardhat run scripts/deploy.js --network bscTestnet",
+    "deploy:mainnet": "npx hardhat run scripts/deploy.js --network bscMainnet",
+    "test": "npx hardhat test",
+    "verify": "npx hardhat verify --network bscMainnet"
+  },
+  "devDependencies": {
+    "@nomicfoundation/hardhat-toolbox": "^4.0.0",
+    "hardhat": "^2.22.0",
+    "@openzeppelin/contracts": "^5.0.0",
+    "dotenv": "^16.4.0"
+  }
+}

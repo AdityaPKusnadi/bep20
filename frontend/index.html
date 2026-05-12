@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Token Distributor</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <h1>Token Distributor</h1>
+  <p class="subtitle">Buy or claim tokens on BNB Smart Chain</p>
+
+  <!-- Status Bar -->
+  <div id="status-bar"></div>
+
+  <!-- Connect Wallet -->
+  <button class="btn btn-connect" id="btn-connect">Connect Wallet</button>
+
+  <!-- ── Contract Info ──────────────────────── -->
+  <div class="card" id="card-info" style="display:none">
+    <h2>Contract Info</h2>
+    <div class="info-row">
+      <span class="label">Connected</span>
+      <span class="value" id="info-wallet">—</span>
+    </div>
+    <div class="info-row">
+      <span class="label">Tokens Available</span>
+      <span class="value" id="info-supply">—</span>
+    </div>
+    <div class="info-row">
+      <span class="label">Rate</span>
+      <span class="value" id="info-rate">—</span>
+    </div>
+    <hr class="divider" />
+    <div class="info-row">
+      <span class="label">Claim Amount</span>
+      <span class="value" id="info-claim-amount">—</span>
+    </div>
+    <div class="info-row">
+      <span class="label">Claim Fee</span>
+      <span class="value" id="info-claim-fee">—</span>
+    </div>
+    <div class="info-row">
+      <span class="label">Cooldown</span>
+      <span class="value" id="info-cooldown">—</span>
+    </div>
+  </div>
+
+  <!-- ── Option 1: Buy Tokens ───────────────── -->
+  <div class="card" id="card-buy" style="display:none">
+    <h2>Buy Tokens <span class="badge">OPTION 1</span></h2>
+    <div class="input-group">
+      <input type="number" id="buy-amount" placeholder="0.0" min="0" step="any" />
+      <div class="suffix">BNB</div>
+    </div>
+    <p class="estimate" id="buy-estimate">You will receive: —</p>
+    <button class="btn btn-accent" id="btn-buy" disabled>Buy Tokens</button>
+  </div>
+
+  <!-- ── Option 2: Claim Tokens ─────────────── -->
+  <div class="card" id="card-claim" style="display:none">
+    <h2>Claim Tokens <span class="badge">OPTION 2</span></h2>
+    <div class="cooldown-badge ready" id="claim-cooldown">Ready to claim</div>
+    <p class="estimate" id="claim-estimate">
+      You will receive <strong>—</strong> tokens. Fee: <strong>—</strong> BNB
+    </p>
+    <button class="btn btn-accent" id="btn-claim" disabled>Claim Tokens</button>
+  </div>
+
+  <div class="footer">
+    Powered by BNB Smart Chain &middot;
+    <a id="link-contract" href="#" target="_blank" rel="noopener noreferrer">View Contract</a>
+  </div>
+
+  <!-- ethers.js v6 from CDN -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/ethers/6.13.4/ethers.umd.min.js"
+          integrity="sha512-tEKFsGNOkF3VABdMk7JjHdfEWLMSKhRSIj0Fzq9jp4j2ImmVjl3JzlniLCIikDKoK18vpFcNG+ogxTFIOiYQQ=="
+          crossorigin="anonymous"
+          referrerpolicy="no-referrer"></script>
+  <script src="config.js"></script>
+  <script src="abi.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
